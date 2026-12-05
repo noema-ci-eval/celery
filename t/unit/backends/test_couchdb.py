@@ -118,6 +118,7 @@ class test_CouchBackend:
             assert x.password == 'mysecret'
             assert x.port == 123
 
+
 class CouchSessionMock:
     """
     Mock for `requests.session` that emulates couchdb storage.
@@ -125,8 +126,9 @@ class CouchSessionMock:
 
     _store = {}
 
-    def request(self, method, url, stream=False, data=None, params=None,
-                 headers=None, **kw):
+    def request(
+        self, method, url, stream=False, data=None, params=None, headers=None, **kw
+    ):
         tid = urlparse(url).path.split("/")[-1]
 
         response = Mock()
@@ -151,7 +153,9 @@ class CouchSessionMock:
             del self._store[tid]
             response.content = str_to_bytes(f'{{"ok":true,"id":"{tid}","rev":"1-revid"}}')
         else:
-            raise NotImplemented(f"CouchSessionMock.request() does not handle {method} method")
+            raise NotImplementedError(
+                f"CouchSessionMock.request() does not handle {method} method"
+            )
 
         return response
 
